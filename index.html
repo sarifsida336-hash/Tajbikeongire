@@ -1364,17 +1364,21 @@
     setLanguage(currentLang);
     renderAll();
   </script>
-  
-<script>
+  <script>
 document.addEventListener('change', async function(e) {
   const inp = e.target;
   if (!inp || inp.type !== 'file' || !inp.files || !inp.files[0]) return;
-  const modal = inp.closest('[role="dialog"], .modal, div') || document.body;
-  if (!modal.innerText.includes('RTO') && !modal.innerText.includes('Vehicle No')) return;
+  if (typeof Tesseract === 'undefined') return;
 
-  const labelBtn = inp.parentElement;
-  const origHTML = labelBtn ? labelBtn.innerHTML : '';
-  if (labelBtn) labelBtn.innerHTML = '⏳ ડોક્યુમેન્ટ વાંચી રહ્યું છે (OCR)...';
+  const modal = inp.closest('[role="dialog"], .modal, .fixed, div') || document.body;
+  const statusEl = modal.querySelector('.ocr-status') || (() => {
+    const s = document.createElement('div');
+    s.className = 'ocr-status text-xs text-amber-400 mt-1';
+    inp.insertAdjacentElement('afterend', s);
+    return s;
+  })();
+
+  statusEl.textContent = '⏳ RC/ડોક્યુમેન્ટ વાંચી રહ્યું છે...';
 
   try {
     const res = await Tesseract.recognize(inp.files[0], 'eng');
@@ -1391,24 +1395,24 @@ document.addEventListener('change', async function(e) {
 
     const insMatch = rawText.match(/\b(NEW INDIA ASSURANCE|NEW INDIA|UNITED INDIA|ORIENTAL INSURANCE|ORIENTAL|NATIONAL INSURANCE|ICICI LOMBARD|HDFC ERGO|BAJAJ ALLIANZ|TATA AIG|SBI GENERAL|RELIANCE GENERAL|CHOLA MS|GO DIGIT|ACKO)\b/);
 
-    const inputs = modal.querySelectorAll('input');
-    inputs.forEach(el => {
+    const allInputs = [...document.querySelectorAll('input')];
+    allInputs.forEach(el => {
       const ph = (el.placeholder || '').toLowerCase();
-      const lbl = (el.previousElementSibling?.innerText || '').toLowerCase();
+      const wrapText = (el.parentElement?.innerText || '').toLowerCase();
 
-      if (vehNo && (ph.includes('dd01') || ph.includes('vehicle') || lbl.includes('vehicle no'))) {
+      if (vehNo && (ph.includes('dd01') || ph.includes('vehicle') || wrapText.includes('vehicle no'))) {
         el.value = vehNo;
         el.dispatchEvent(new Event('input', { bubbles: true }));
         el.dispatchEvent(new Event('change', { bubbles: true }));
       }
 
-      if (modelMatch && (ph.includes('activa') || lbl.includes('model'))) {
+      if (modelMatch && (ph.includes('activa') || wrapText.includes('model'))) {
         el.value = modelMatch[1].trim();
         el.dispatchEvent(new Event('input', { bubbles: true }));
         el.dispatchEvent(new Event('change', { bubbles: true }));
       }
 
-      if (insMatch && (ph.includes('assurance') || ph.includes('insurance') || lbl.includes('insurance company'))) {
+      if (insMatch && (ph.includes('assurance') || ph.includes('insurance') || wrapText.includes('insurance company'))) {
         el.value = insMatch[1].trim();
         el.dispatchEvent(new Event('input', { bubbles: true }));
         el.dispatchEvent(new Event('change', { bubbles: true }));
@@ -1419,15 +1423,15 @@ document.addEventListener('change', async function(e) {
         el.dispatchEvent(new Event('change', { bubbles: true }));
       }
     });
+
+    statusEl.textContent = vehNo ? `✅ વાંચ્યું: ${vehNo}` : '⚠️ ફોટામાંથી નંબર સ્પષ્ટ વંચાયો નથી, જાતે ભરો.';
   } catch (err) {
     console.error('OCR Error:', err);
-  } finally {
-    if (labelBtn && origHTML) labelBtn.innerHTML = origHTML;
+    statusEl.textContent = '⚠️ OCR વાંચવામાં ભૂલ આવી, વિગત જાતે ભરો.';
   }
 });
 </script>
 
-  
-  
+
 </body
 </html>
