@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="gu" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090a0d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>TAJ Bike On Hire — Diu Rental &amp; RTO Vault</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #090a0d;
+      --bg-card: #12141a;
+      --bg-card-elevated: #181b23;
+      --gold-primary: #eab308;
+      --gold-bright: #fde047;
+      --gold-dark: #a16207;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-obsidian);
+      color: #f4f4f5;
+      font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .gold-text-gradient {
+      background: linear-gradient(135deg, #fef08a 0%, #eab308 48%, #b45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-btn-gradient {
+      background: linear-gradient(135deg, #fde047 0%, #eab308 55%, #ca8a04 100%);
+      color: #090a0d;
+    }
+    .card-surface {
+      background: linear-gradient(180deg, rgba(24, 27, 35, 0.95) 0%, rgba(15, 17, 23, 0.98) 100%);
+      border: 1px solid rgba(234, 179, 8, 0.2);
+      border-radius: 1rem;
+    }
+    .glass-bar {
+      background: rgba(9, 10, 13, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(234, 179, 8, 0.16);
+    }
+    .bottom-nav {
+      background: rgba(11, 13, 18, 0.96);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(234, 179, 8, 0.2);
+    }
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+    }
+    .print-only {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <!-- Top Install / Helper Banner -->
+  <div id="top-install-banner" class="no-print bg-gradient-to-r from-amber-950/90 via-zinc-900 to-amber-950/90 border-b border-amber-500/30 px-3 py-2 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-300 via-amber-500 to-amber-800 p-[1px] shrink-0 shadow">
+        <div class="w-full h-full rounded-[7px] bg-zinc-950 flex items-center justify-center">
+          <svg viewBox="0 0 64 64" class="w-5 h-5" aria-hidden="true">
+            <defs>
+              <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="50%" stop-color="#eab308" />
+                <stop offset="100%" stop-color="#92400e" />
+              </linearGradient>
+            </defs>
+            <path d="M12 14 H52 V23 H36.5 V52 H27.5 V23 H12 Z" fill="url(#crestGold)" />
+          </svg>
+        </div>
+      </div>
+      <div class="min-w-0">
+        <p id="bannerTitle" class="text-xs font-bold text-amber-300 truncate">મોબાઇલ હોમ સ્ક્રીન પર એપ ઇન્સ્ટોલ કરો</p>
+        <p id="bannerSub" class="text-[11px] text-zinc-300 truncate">Google Sheet Auto-Sync સાથે તૈયાર • માલિક લાઇવ ડેટા</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button type="button" onclick="handleInstallClick()" id="installBannerBtn" class="gold-btn-gradient text-xs font-bold px-3 py-1.5 rounded-lg shadow">
+        Install App
+      </button>
+      <button type="button" onclick="dismissInstallBanner()" aria-label="Close banner" class="text-zinc-400 hover:text-white px-1.5 py-1 text-sm">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- Non-Overlapping Two-Row Mobile Header -->
+  <header class="no-print glass-bar sticky top-0 z-30 px-3.5 py-2.5">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-500 to-amber-900 p-[1.5px] shrink-0 shadow-lg shadow-amber-950/60">
+          <div class="w-full h-full rounded-[14px] bg-[#0c0e13] flex items-center justify-center relative">
+            <svg viewBox="0 0 64 64" class="w-7 h-7" aria-hidden="true">
+              <defs>
+                <linearGradient id="hdrGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fef9c3" />
+                  <stop offset="45%" stop-color="#eab308" />
+                  <stop offset="100%" stop-color="#78350f" />
+                </linearGradient>
+              </defs>
+              <circle cx="32" cy="32" r="27" fill="none" stroke="url(#hdrGold)" stroke-width="2.5" stroke-dasharray="4 2" opacity="0.65" />
+              <path d="M14 17 H50 V25 H36.5 V49 H27.5 V25 H14 Z" fill="url(#hdrGold)" />
+            </svg>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-wide gold-text-gradient truncate">TAJ BIKE ON HIRE</h1>
+          <p class="text-[11px] text-zinc-400 truncate">Diu • 2W &amp; 4W Rental</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="toggleRoleModal()" id="roleBadgeBtn" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/40 flex items-center gap-1">
+          <span id="roleIcon">👑</span>
+          <span id="roleLabel">માલિક</span>
+        </button>
+
+        <div class="flex items-center bg-zinc-900 border border-zinc-700/80 rounded-lg p-0.5 text-[11px] font-bold">
+          <button type="button" data-lang="gu" onclick="setLanguage('gu')" class="lang-btn px-2 py-1 rounded-md bg-amber-400 text-zinc-950">ગુ</button>
+          <button type="button" data-lang="en" onclick="setLanguage('en')" class="lang-btn px-2 py-1 rounded-md text-zinc-300">EN</button>
+          <button type="button" data-lang="hi" onclick="setLanguage('hi')" class="lang-btn px-2 py-1 rounded-md text-zinc-300">હિ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-2 pt-2 border-t border-zinc-800/80 flex items-center justify-between gap-2 text-[11px]">
+      <div class="flex items-center gap-2 flex-wrap">
+        <a href="tel:8160655669" class="text-amber-300 font-semibold hover:underline">📞 81606 55669</a>
+        <span class="text-zinc-600">/</span>
+        <a href="tel:8200101505" class="text-amber-300 font-semibold hover:underline">82001 01505</a>
+      </div>
+      <span id="roleSubBadge" class="text-zinc-400 truncate">👑 માલિક મેઇન મોબાઇલ • સંપૂર્ણ કંટ્રોલ</span>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-3xl mx-auto px-3.5 pt-4 space-y-4">
+
+    <!-- HOME TAB -->
+    <section id="tab-home" class="tab-panel space-y-4">
+      <div class="card-surface p-4 space-y-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/25 text-[11px] font-semibold text-amber-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span data-i18n="heroLicense">સરકારી મંજૂરી લાઇસન્સ: STA/DIU/RENT-MC/12</span>
+        </div>
+
+        <div>
+          <h2 id="heroTitle" class="text-lg sm:text-xl font-extrabold text-white">દીવ ભાડા અને RTO ડોક્યુમેન્ટ વૉલ્ટ</h2>
+          <p id="heroDesc" class="text-xs text-zinc-400 mt-1 leading-relaxed">
+            બંદર ચોક, હોટલ જગત પાસે, દીવ • ફોર્મ ૩ કેમેરા સ્કેન, ભાડા અને પર્સનલ વાહનોના RC/PUC/વીમો/કોલ ટેક્સ અને PDF/પ્રિન્ટ.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="switchTab('form3')" class="gold-btn-gradient rounded-xl py-3 px-3 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md">
+            <span>📷</span>
+            <span data-i18n="btnCameraHandover">કેમેરા હેન્ડઓવર (ફોર્મ ૩)</span>
+          </button>
+          <button type="button" onclick="openVaultTab('RENTAL')" class="bg-zinc-900 hover:bg-zinc-800 border border-amber-400/35 text-amber-200 rounded-xl py-3 px-3 font-bold text-xs sm:text-sm flex items-center justify-center gap-2">
+            <span>🛡️</span>
+            <span data-i18n="btnRtoDocs">RTO ડોક્યુમેન્ટ્સ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Owner Google Sheet Sync Control Card -->
+      <div id="owner-sync-card" class="card-surface p-4 space-y-2.5 border border-amber-400/35">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <h3 class="text-sm font-extrabold text-amber-300">👑 Google Sheet ઓટો-સિંક (સ્ટાફ એન્ટ્રી સીધી તમારી Sheet માં)</h3>
+            <p class="text-[11px] text-zinc-400">સ્ટાફ ફોર્મ ૩ ભરે કે તરત કોઈ પોપ-અપ વગર Google Sheet માં એન્ટ્રી જમા થાય છે.</p>
+          </div>
+          <span id="sheet-sync-badge" class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold">URL સેટ બાકી</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <button type="button" onclick="openSheetUrlModal()" class="py-2 px-2 rounded-xl gold-btn-gradient font-extrabold text-[11px]">
+            🔗 Sheet URL સેટ
+          </button>
+          <button type="button" onclick="exportBackupJson()" class="py-2 px-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-amber-200 font-bold text-[11px]">
+            ⬆️ Export Data
+          </button>
+          <button type="button" onclick="document.getElementById('import-json-file').click()" class="py-2 px-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-sky-200 font-bold text-[11px]">
+            ⬇️ Import Data
+          </button>
+          <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" onchange="importBackupJson(this)" />
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <h3 id="liveSummaryTitle" class="text-sm font-bold text-zinc-200 px-0.5">આજનો લાઈવ સારાંશ</h3>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div onclick="openVaultTab('RENTAL')" class="card-surface p-3.5 cursor-pointer hover:border-amber-400/50 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-zinc-400" data-i18n="statRentalVehicles">ભાડાની ગાડીઓ</span>
+              <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-300 flex items-center justify-center text-sm">🛵</span>
+            </div>
+            <p id="stat-rental-count" class="mt-2 text-2xl font-extrabold text-white">0</p>
+            <p id="stat-rental-sub" class="mt-0.5 text-[11px] text-amber-300/90">0 On Rent • Form 3</p>
+          </div>
+
+          <div onclick="openVaultTab('PERSONAL')" class="card-surface p-3.5 cursor-pointer hover:border-amber-400/50 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-zinc-400" data-i18n="statPersonalVehicles">પર્સનલ વાહનો</span>
+              <span class="w-7 h-7 rounded-lg bg-sky-500/15 text-sky-300 flex items-center justify-center text-sm">🚗</span>
+            </div>
+            <p id="stat-personal-count" class="mt-2 text-2xl font-extrabold text-white">0</p>
+            <p class="mt-0.5 text-[11px] text-zinc-400" data-i18n="statPersonalSub">અલગ ઘરના વાહનો</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div onclick="switchTab('vault')" class="card-surface p-3.5 cursor-pointer hover:border-amber-400/50 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-zinc-400" data-i18n="statRtoAlerts">RTO એલર્ટ્સ</span>
+              <span class="w-7 h-7 rounded-lg bg-rose-500/15 text-rose-300 flex items-center justify-center text-sm">⚠️</span>
+            </div>
+            <p id="stat-rto-alerts" class="mt-2 text-2xl font-extrabold text-rose-400">0</p>
+            <p class="mt-0.5 text-[11px] text-zinc-400" data-i18n="statRtoSub">RC / PUC / વીમો / ટેક્સ</p>
+          </div>
+
+          <div class="card-surface p-3.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-zinc-400" data-i18n="statIncome">આજની આવક</span>
+              <span class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-400/25 flex items-center justify-center text-amber-300 text-sm font-bold">₹</span>
+            </div>
+            <p id="stat-income" class="mt-2 text-2xl font-extrabold gold-text-gradient">₹0</p>
+            <p class="mt-0.5 text-[11px] text-zinc-400" data-i18n="statIncomeSub">ભાડું + દંડ વસૂલાત</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-surface p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-amber-300" data-i18n="activeRentalsTitle">હાલ ભાડે આપેલી ગાડીઓ (Form 3)</h3>
+          <button type="button" onclick="switchTab('return')" class="text-xs font-semibold text-amber-300 hover:underline" data-i18n="goToReturn">રિટર્ન જુઓ →</button>
+        </div>
+        <div id="home-active-rentals" class="space-y-2 text-xs text-zinc-400"></div>
+      </div>
+
+      <div class="card-surface p-4 space-y-2">
+        <h3 class="text-sm font-bold text-amber-300" data-i18n="rulesTitle">દીવ ભાડા નિયમો (8:00 PM કટ-ઑફ)</h3>
+        <ul class="text-xs text-zinc-300 space-y-1.5 list-disc pl-4">
+          <li data-i18n="rule1">દિવસનું ભાડું રાત્રે 8:00 વાગ્યા સુધી માન્ય રહેશે; મોડા રિટર્ન પર કલાક/દિવસ મુજબ દંડ લાગુ પડશે.</li>
+          <li data-i18n="rule2">હેન્ડઓવર સમયે ફોર્મ ૩, ગ્રાહકનો ફોટો, આધાર કાર્ડ અને ડ્રાઇવિંગ લાઇસન્સ ફરજિયાત છે.</li>
+          <li data-i18n="rule3">4-વ્હીલર માટે સ્પેર વ્હીલ, જેક, ટૂલકિટ અને ફર્સ્ટ-એઇડ કિટ ચેકલિસ્ટ સાથે આપવી.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FORM 3 HANDOVER TAB -->
+    <section id="tab-form3" class="tab-panel hidden space-y-4">
+      <div class="card-surface p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-extrabold text-amber-300" data-i18n="form3Heading">ફોર્મ ૩ — કેમેરા હેન્ડઓવર &amp; બુકિંગ</h2>
+            <p class="text-xs text-zinc-400" data-i18n="form3Sub">ગ્રાહક, વાહન અને ડોક્યુમેન્ટ ફોટો કેપ્ચર સાથે ભાડા એન્ટ્રી</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-[11px] font-bold text-amber-300">FORM-3</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-2.5 rounded-xl bg-zinc-950/90 border border-zinc-800 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold text-amber-300" data-i18n="scanCustomerLabel">૧. ગ્રાહક ફોટો</span>
+              <span id="status-customer" class="text-[10px] text-zinc-400">Ready</span>
+            </div>
+            <div id="preview-wrap-customer" class="hidden relative rounded-lg overflow-hidden border border-zinc-700 h-24 bg-zinc-900">
+              <img id="img-customer" src="" alt="Customer" class="w-full h-full object-cover" />
+            </div>
+            <input type="file" id="file-customer" accept="image/*" capture="environment" class="hidden" onchange="handleDocCapture('customer', this)" />
+            <button type="button" onclick="document.getElementById('file-customer').click()" class="w-full py-2 px-2.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-amber-200 border border-amber-500/25">
+              📷 Capture
+            </button>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-zinc-950/90 border border-zinc-800 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold text-amber-300" data-i18n="scanAadhaarLabel">૨. આધાર કાર્ડ</span>
+              <span id="status-aadhaar" class="text-[10px] text-zinc-400">Ready</span>
+            </div>
+            <div id="preview-wrap-aadhaar" class="hidden relative rounded-lg overflow-hidden border border-zinc-700 h-24 bg-zinc-900">
+              <img id="img-aadhaar" src="" alt="Aadhaar" class="w-full h-full object-cover" />
+            </div>
+            <input type="file" id="file-aadhaar" accept="image/*" capture="environment" class="hidden" onchange="handleDocCapture('aadhaar', this)" />
+            <button type="button" onclick="document.getElementById('file-aadhaar').click()" class="w-full py-2 px-2.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-amber-200 border border-amber-500/25">
+              🪪 Scan ID
+            </button>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-zinc-950/90 border border-zinc-800 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold text-amber-300" data-i18n="scanDlLabel">૩. ડ્રાઇવિંગ લાઇસન્સ</span>
+              <span id="status-dl" class="text-[10px] text-zinc-400">Ready</span>
+            </div>
+            <div id="preview-wrap-dl" class="hidden relative rounded-lg overflow-hidden border border-zinc-700 h-24 bg-zinc-900">
+              <img id="img-dl" src="" alt="DL" class="w-full h-full object-cover" />
+            </div>
+            <input type="file" id="file-dl" accept="image/*" capture="environment" class="hidden" onchange="handleDocCapture('dl', this)" />
+            <button type="button" onclick="document.getElementById('file-dl').click()" class="w-full py-2 px-2.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-amber-200 border border-amber-500/25">
+              🚗 Scan DL
+            </button>
+          </div>
+        </div>
+
+        <form id="form3-booking-form" onsubmit="submitForm3Booking(event)" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-zinc-300 mb-1" data-i18n="lblCustomerName">ગ્રાહકનું પૂરું નામ *</label>
+              <input type="text" id="f3-customer-name" required placeholder="દા.ત. રાજેશભાઈ પટેલ" class="w-full rounded-xl bg-zinc-900 border border-zinc-700 px-3 py-2 text-sm text-white focus:border-amber-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-300 mb-1" data-i18n="lblCustomerPhone">મોબાઇલ નંબર *</label>
+              <input type="tel" id="f3-customer-phone" required placeholder="9876543210" class="w-full rounded-xl bg-zinc-900 border border-zinc-700 px-3 py-2 text-sm text-white focus:border-amber-400 outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-zinc-300 mb-1" data-i18n="lblIdNumber">આધાર / DL નંબર</label>
+              <input type="text" id="f3-id-number" placeholder="GJ01-2020-0012345" class="w-full rounded-xl bg-zinc-900 border border-zinc-700 px-3 py-2 text-sm text-white focus:border-amber-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-300 mb-1" data-i18n="lblSelectVehicle">ઉપલબ્ધ ભાડાની ગાડી પસંદ કરો *</label>
+              <select id="f3-vehicle-select" required onchange="onVehicleSelectChange()" class="w-full rounded-xl bg-zinc-900 border border-zinc-700 px-3 py-2 text-sm text-white focus:border-amber-400 outline-none"></select>
+            </div>
+          </div>
+
+          <div id="f3-4w-checklist" class="hidden p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 space-y-2">
+            <p class="text-xs font-bold text-amber-300" data-i18n="fourWheelerChecklistTitle">4-વ્હીલર હેન્ડઓવર ચેકલિસ્ટ</p>
+            <div class="grid grid-cols-2 gap-2 text-xs text-zinc-200">
+              <label class="flex items-center gap-2"><input type="checkbox" id="chk-4w-spare" checked class="accent-amber-400" /> <span>Spare Wheel / Stepney</span></label>
+              <label class="flex items-center gap-2"><input type="checkbox" id="chk-4w-jack" checked class="accent-amber-400" /> <span>Jack &amp; Spanner</span></label>
+              <label class="flex items-center gap-2"><input type="checkbox" id="chk-4w-firstaid" checked class="accent-amber-400" /> <span>First-Aid Kit</span></label>
+              <label class="flex items-center gap-2"><input type="checkbox" id="chk-4w-papers" checked class="accent-amber-400" /> <span>RC / PUC / Insurance Copy</span></label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-zinc-300 mb-1" data-i18n="lblDays">દિવસ</label>
+              <input type="number" id="f3-days" min="1" value="1" onchange="calculateForm3Total()" class="w-full rounded-xl bg-zinc-900 border border-zinc-700 px-2.5 py-2 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-300 mb-1" data-i18n="lblRate">દૈનિક ભાડું (₹)</label>
+              <input type="number" id="f3-rate" min="0" value="400" onchange="calculateForm3Total()" class="w-full rounded-xl bg-zinc-900 border border-zinc-700 px-2.5 py-2 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-300 mb-1" data-i18n="lblAdvance">ડિપોઝિટ / એડવાન્સ (₹)</label>
+              <input type="number" id="f3-advance" min="0" value="500" class="w-full rounded-xl bg-zinc-900 border border-zinc-700 px-2.5 py-2 text-sm text-white" />
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-zinc-900 border border-amber-500/25 flex items-center justify-between">
+            <span class="text-xs text-zinc-300" data-i18n="lblTotalRent">કુલ અંદાજિત ભાડું (8:00 PM કટ-ઑફ):</span>
+            <span id="f3-total-display" class="text-base font-extrabold gold-text-gradient">₹400</span>
+          </div>
+
+          <button type="submit" class="w-full gold-btn-gradient py-3 rounded-xl font-extrabold text-sm shadow-lg">
+            ✅ <span data-i18n="btnSaveForm3">ફોર્મ ૩ સેવ કરો &amp; ગાડી ભાડે આપો</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- RETURN TAB -->
+    <section id="tab-return" class="tab-panel hidden space-y-4">
+      <div class="card-surface p-4 space-y-3">
+        <h2 class="text-base font-extrabold text-amber-300" data-i18n="returnHeading">વાહન રિટર્ન &amp; સેટલમેન્ટ</h2>
+        <p class="text-xs text-zinc-400" data-i18n="returnSub">8:00 PM કટ-ઑફ મુજબ ભાડું/દંડ ગણીને ગાડી ફરી ઉપલબ્ધ કરો</p>
+        <div id="return-rentals-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- VEHICLE & RTO VAULT TAB -->
+    <section id="tab-vault" class="tab-panel hidden space-y-4">
+      <div class="card-surface p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <h2 class="text-base font-extrabold text-amber-300" data-i18n="vaultHeading">ગાડી &amp; RTO ડોક્યુમેન્ટ વૉલ્ટ</h2>
+            <p class="text-xs text-zinc-400" data-i18n="vaultSub">ભાડાની ગાડીઓ અને પર્સનલ વાહનોના RC, PUC, વીમો અને કોલ ટેક્સ</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-bold text-zinc-200">
+              🖨️ Print / PDF
+            </button>
+            <button type="button" onclick="openAddVehicleModal()" class="gold-btn-gradient px-3 py-1.5 rounded-lg text-xs font-extrabold">
+              + Add Vehicle
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+          <button type="button" id="vault-btn-RENTAL" onclick="setVaultCategory('RENTAL')" class="py-2 rounded-lg text-xs font-extrabold bg-amber-400 text-zinc-950">
+            🛵 Rental Fleet (ભાડાની ગાડીઓ)
+          </button>
+          <button type="button" id="vault-btn-PERSONAL" onclick="setVaultCategory('PERSONAL')" class="py-2 rounded-lg text-xs font-extrabold text-zinc-300">
+            🚗 Personal Vehicles (પર્સનલ)
+          </button>
+        </div>
+
+        <div id="vault-vehicles-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="no-print bottom-nav fixed bottom-0 left-0 right-0 z-30">
+    <div class="max-w-3xl mx-auto grid grid-cols-4 py-1.5 px-1">
+      <button type="button" data-nav="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center py-1 text-amber-400">
+        <span class="text-base">🏠</span>
+        <span class="text-[11px] font-bold mt-0.5" data-i18n="navHome">હોમ</span>
+      </button>
+      <button type="button" data-nav="form3" onclick="switchTab('form3')" class="nav-btn flex flex-col items-center py-1 text-zinc-400">
+        <span class="text-base">📷</span>
+        <span class="text-[11px] font-semibold mt-0.5" data-i18n="navForm3">ફોર્મ ૩</span>
+      </button>
+      <button type="button" data-nav="return" onclick="switchTab('return')" class="nav-btn flex flex-col items-center py-1 text-zinc-400">
+        <span class="text-base">↩️</span>
+        <span class="text-[11px] font-semibold mt-0.5" data-i18n="navReturn">રિટર્ન</span>
+      </button>
+      <button type="button" data-nav="vault" onclick="switchTab('vault')" class="nav-btn flex flex-col items-center py-1 text-zinc-400">
+        <span class="text-base">🛡️</span>
+        <span class="text-[11px] font-semibold mt-0.5" data-i18n="navVault">ગાડી &amp; RTO</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Google Sheet Web App URL Modal (No Code Editing Needed) -->
+  <div id="sheet-url-modal" class="no-print hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="card-surface w-full max-w-md p-4 space-y-3 text-xs">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-amber-300 text-sm">🔗 Google Sheet Web App URL જોડો</h3>
+        <button type="button" onclick="closeSheetUrlModal()" class="text-zinc-400 hover:text-white text-base">✕</button>
+      </div>
+      <p class="text-zinc-300 leading-relaxed">
+        Apps Script માંથી કોપી કરેલો <strong>https://script.google.com/macros/s/.../exec</strong> URL અહીં પેસ્ટ કરો. એકવાર સેવ કર્યા પછી દરેક બુકિંગ સીધી તમારી Google Sheet માં આપમેળે પહોંચી જશે (સ્ટાફને કોઈ બટન કે પોપ-અપ નહીં દેખાય).
+      </p>
+      <input type="url" id="sheet-url-input" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white" />
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="closeSheetUrlModal()" class="py-2 rounded-lg bg-zinc-800 text-zinc-200 font-bold">Cancel</button>
+        <button type="button" onclick="saveSheetUrlFromModal()" class="py-2 rounded-lg gold-btn-gradient font-extrabold">Save URL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Vehicle Modal with Camera Capture for RTO Document -->
+  <div id="add-vehicle-modal" class="no-print hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3.5">
+    <div class="card-surface w-full max-w-md p-4 space-y-3 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-amber-300">નવું વાહન &amp; RTO રેકોર્ડ ઉમેરો</h3>
+        <button type="button" onclick="closeAddVehicleModal()" class="text-zinc-400 hover:text-white text-lg">✕</button>
+      </div>
+      <form id="add-vehicle-form" onsubmit="saveNewVehicle(event)" class="space-y-2.5 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-zinc-400 block mb-1">Vault</label>
+            <select id="nv-category" class="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-2.5 py-2 text-white">
+              <option value="RENTAL">RENTAL (ભાડાની)</option>
+              <option value="PERSONAL">PERSONAL (પર્સનલ)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-zinc-400 block mb-1">Wheel Type</label>
+            <select id="nv-wheel" class="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-2.5 py-2 text-white">
+              <option value="2W">2W (Bike / Scooty)</option>
+              <option value="4W">4W (Car / SUV)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-zinc-400 block mb-1">Model *</label>
+            <input type="text" id="nv-model" required placeholder="Honda Activa 6G" class="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-2.5 py-2 text-white" />
+          </div>
+          <div>
+            <label class="text-zinc-400 block mb-1">Vehicle No *</label>
+            <input type="text" id="nv-number" required placeholder="DD01-H-1234" class="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-2.5 py-2 text-white uppercase" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-zinc-400 block mb-1">Daily Rate (₹)</label>
+            <input type="number" id="nv-rate" value="400" class="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-2.5 py-2 text-white" />
+          </div>
+          <div>
+            <label class="text-zinc-400 block mb-1">PUC Expiry</label>
+            <input type="date" id="nv-puc-exp" value="2027-06-30" class="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-2.5 py-2 text-white" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-zinc-400 block mb-1">Insurance Company</label>
+            <input type="text" id="nv-ins-comp" value="New India Assurance" class="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-2.5 py-2 text-white" />
+          </div>
+          <div>
+            <label class="text-zinc-400 block mb-1">Insurance Expiry</label>
+            <input type="date" id="nv-ins-exp" value="2027-03-31" class="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-2.5 py-2 text-white" />
+          </div>
+        </div>
+
+        <div class="p-2.5 rounded-xl bg-zinc-950/90 border border-amber-500/25 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-amber-300">RTO Doc Photo (RC / PUC / વીમો / ટેક્સ)</span>
+            <span id="status-rto-doc" class="text-[10px] text-zinc-400">Optional</span>
+          </div>
+          <div id="preview-wrap-rto-doc" class="hidden rounded-lg overflow-hidden border border-zinc-700 h-24 bg-zinc-900">
+            <img id="img-rto-doc" src="" alt="RTO Document" class="w-full h-full object-cover" />
+          </div>
+          <input type="file" id="file-rto-doc" accept="image/*" capture="environment" class="hidden" onchange="handleRtoDocCapture(this)" />
+          <button type="button" onclick="document.getElementById('file-rto-doc').click()" class="w-full py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-amber-400/30 text-xs font-bold text-amber-200 flex items-center justify-center gap-1.5">
+            <span>📷</span>
+            <span>મોબાઇલ કેમેરાથી RTO ડોક્યુમેન્ટ ફોટો લો</span>
+          </button>
+        </div>
+
+        <button type="submit" class="w-full gold-btn-gradient py-2.5 rounded-xl font-extrabold text-xs mt-1">
+          Save Vehicle
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Owner / Staff PIN Modal -->
+  <div id="role-pin-modal" class="no-print hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="card-surface w-full max-w-xs p-4 space-y-3 text-xs">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-amber-300 text-sm">માલિક / સ્ટાફ મોડ</h3>
+        <button type="button" onclick="closeRoleModal()" class="text-zinc-400 hover:text-white text-base">✕</button>
+      </div>
+      <p class="text-zinc-300">માલિક મોડ (સંપૂર્ણ કંટ્રોલ) માટે PIN દાખલ કરો અથવા સ્ટાફ મોડ પસંદ કરો.</p>
+      <input type="password" id="owner-pin-input" placeholder="Owner PIN (Default: 1234)" class="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-2 text-white" />
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="activateStaffMode()" class="py-2 rounded-lg bg-zinc-800 text-zinc-200 font-bold">Staff Mode</button>
+        <button type="button" onclick="activateOwnerMode()" class="py-2 rounded-lg gold-btn-gradient font-extrabold">Owner Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable RTO Vault Summary -->
+  <div class="print-only p-6 text-black">
+    <h1 class="text-xl font-bold">TAJ BIKE ON HIRE — Diu Rental &amp; RTO Document Vault</h1>
+    <p class="text-sm mt-1">Bundar Chowk, Near Hotel Jagat, Diu - 362520 | License: STA/DIU/RENT-MC/12</p>
+    <div id="print-vault-content" class="mt-4 space-y-2 text-sm"></div>
+  </div>
+
+  <script>
+    const DEFAULT_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwa2-YFEvGB_CCy3bHAnSMHB_likwFk_F42KsG5oFbEEJl0Z1BQj34muQSYx9gdiQfF/exec';
+
+    const STORAGE_KEYS = {
+      VEHICLES: 'taj_bike_hire_vehicles_v1',
+      BOOKINGS: 'taj_bike_hire_bookings_v1',
+      INCOME: 'taj_bike_hire_income_v1',
+      LANG: 'taj_bike_hire_lang_v1',
+      ROLE: 'taj_bike_hire_role_v1',
+      SHEET_URL: 'taj_bike_hire_sheet_url_v1'
+    };
+
+    const DEFAULT_VEHICLES = [
+      {
+        id: 'rv-1',
+        category: 'RENTAL',
+        wheelCategory: '2W',
+        model: 'Honda Activa 6G',
+        number: 'DD01-H-4521',
+        ownerName: 'TAJ Bike On Hire',
+        type: 'Scooter',
+        fuel: 'Petrol',
+        rate: 400,
+        status: 'Available',
+        rcExpiry: '2029-05-15',
+        pucNo: 'DD001202600812',
+        pucExpiry: '2027-04-20',
+        insCompany: 'New India Assurance',
+        insNo: '21240031260100049780',
+        insType: 'Commercial Comprehensive',
+        insExpiry: '2027-03-31',
+        taxNo: 'TAX/DIU/RENT-MC/12-01',
+        taxType: 'Rent-a-Motor-Cycle Call Tax & Permit',
+        rtoDocPhoto: ''
+      },
+      {
+        id: 'rv-2',
+        category: 'RENTAL',
+        wheelCategory: '2W',
+        model: 'Royal Enfield Classic 350',
+        number: 'DD01-H-8819',
+        ownerName: 'TAJ Bike On Hire',
+        type: 'Bike',
+        fuel: 'Petrol',
+        rate: 800,
+        status: 'Available',
+        rcExpiry: '2028-11-10',
+        pucNo: 'DD001202600944',
+        pucExpiry: '2027-02-18',
+        insCompany: 'ICICI Lombard',
+        insNo: '3005/29184712/00',
+        insType: 'Commercial Package',
+        insExpiry: '2027-05-25',
+        taxNo: 'TAX/DIU/RENT-MC/12-02',
+        taxType: 'Rent-a-Motor-Cycle Call Tax & Permit',
+        rtoDocPhoto: ''
+      },
+      {
+        id: 'pv-1',
+        category: 'PERSONAL',
+        wheelCategory: '4W',
+        model: 'Maruti Swift VXi',
+        number: 'DD01-C-2045',
+        ownerName: 'Sarif Sida',
+        type: 'Car',
+        fuel: 'Petrol',
+        rate: 0,
+        status: 'Personal',
+        rcExpiry: '2030-01-12',
+        pucNo: 'DD001202601102',
+        pucExpiry: '2027-07-10',
+        insCompany: 'Bajaj Allianz',
+        insNo: 'OG-26-1802-1801-000112',
+        insType: 'Private Car Comprehensive',
+        insExpiry: '2027-08-14',
+        taxNo: 'TAX/DIU/PVT/04',
+        taxType: 'Diu UT Road Tax',
+        rtoDocPhoto: ''
+      }
+    ];
+
+    const I18N = {
+      gu: {
+        heroLicense: 'સરકારી મંજૂરી લાઇસન્સ: STA/DIU/RENT-MC/12',
+        heroTitle: 'દીવ ભાડા અને RTO ડોક્યુમેન્ટ વૉલ્ટ',
+        heroDesc: 'બંદર ચોક, હોટલ જગત પાસે, દીવ • ફોર્મ ૩ કેમેરા સ્કેન, ભાડા અને પર્સનલ વાહનોના RC/PUC/વીમો/કોલ ટેક્સ અને PDF/પ્રિન્ટ.',
+        btnCameraHandover: 'કેમેરા હેન્ડઓવર (ફોર્મ ૩)',
+        btnRtoDocs: 'RTO ડોક્યુમેન્ટ્સ',
+        statRentalVehicles: 'ભાડાની ગાડીઓ',
+        statPersonalVehicles: 'પર્સનલ વાહનો',
+        statPersonalSub: 'અલગ ઘરના વાહનો',
+        statRtoAlerts: 'RTO એલર્ટ્સ',
+        statRtoSub: 'RC / PUC / વીમો / ટેક્સ',
+        statIncome: 'આજની આવક',
+        statIncomeSub: 'ભાડું + દંડ વસૂલાત',
+        activeRentalsTitle: 'હાલ ભાડે આપેલી ગાડીઓ (Form 3)',
+        goToReturn: 'રિટર્ન જુઓ →',
+        rulesTitle: 'દીવ ભાડા નિયમો (8:00 PM કટ-ઑફ)',
+        rule1: 'દિવસનું ભાડું રાત્રે 8:00 વાગ્યા સુધી માન્ય રહેશે; મોડા રિટર્ન પર કલાક/દિવસ મુજબ દંડ લાગુ પડશે.',
+        rule2: 'હેન્ડઓવર સમયે ફોર્મ ૩, ગ્રાહકનો ફોટો, આધાર કાર્ડ અને ડ્રાઇવિંગ લાઇસન્સ ફરજિયાત છે.',
+        rule3: '4-વ્હીલર માટે સ્પેર વ્હીલ, જેક, ટૂલકિટ અને ફર્સ્ટ-એઇડ કિટ ચેકલિસ્ટ સાથે આપવી.',
+        navHome: 'હોમ',
+        navForm3: 'ફોર્મ ૩',
+        navReturn: 'રિટર્ન',
+        navVault: 'ગાડી & RTO'
+      },
+      en: {
+        heroLicense: 'Approved License: STA/DIU/RENT-MC/12',
+        heroTitle: 'Diu Rental & RTO Document Vault',
+        heroDesc: 'Bundar Chowk, Near Hotel Jagat, Diu • Form 3 camera capture, rental & personal RC/PUC/Insurance/Tax vault & PDF/Print.',
+        btnCameraHandover: 'Camera Handover (Form 3)',
+        btnRtoDocs: 'RTO Documents',
+        statRentalVehicles: 'Rental Fleet',
+        statPersonalVehicles: 'Personal Vehicles',
+        statPersonalSub: 'Separate personal vault',
+        statRtoAlerts: 'RTO Alerts',
+        statRtoSub: 'RC / PUC / Ins / Tax',
+        statIncome: 'Today Income',
+        statIncomeSub: 'Rent + Late Penalty',
+        activeRentalsTitle: 'Active Rentals (Form 3)',
+        goToReturn: 'Go to Return →',
+        rulesTitle: 'Diu Rental Rules (8:00 PM Cut-Off)',
+        rule1: 'Daily rental runs until 8:00 PM; late returns attract penalty charges.',
+        rule2: 'Form 3, customer photo, Aadhaar ID, and Driving Licence are mandatory at handover.',
+        rule3: 'For 4-wheelers, verify spare wheel, jack, toolset, and first-aid kit.',
+        navHome: 'Home',
+        navForm3: 'Form 3',
+        navReturn: 'Return',
+        navVault: 'Fleet & RTO'
+      },
+      hi: {
+        heroLicense: 'सरकारी लाइसेंस: STA/DIU/RENT-MC/12',
+        heroTitle: 'दीव रेंटल और RTO डॉक्यूमेंट वॉल्ट',
+        heroDesc: 'बंदर चौक, होटल जगत के पास, दीव • फॉर्म 3 कैमरा स्कैन, रेंटल व पर्सनल गाड़ियों के RC/PUC/बीमा/टैक्स और प्रिंट।',
+        btnCameraHandover: 'कैमरा हैंडओवर (फॉर्म 3)',
+        btnRtoDocs: 'RTO डॉक्यूमेंट्स',
+        statRentalVehicles: 'किराए की गाड़ियां',
+        statPersonalVehicles: 'पर्सनल गाड़ियां',
+        statPersonalSub: 'अलग निजी रिकॉर्ड',
+        statRtoAlerts: 'RTO अलर्ट्स',
+        statRtoSub: 'RC / PUC / बीमा / टैक्स',
+        statIncome: 'आज की आय',
+        statIncomeSub: 'किराया + लेट पेनल्टी',
+        activeRentalsTitle: 'अभी किराए पर दी गई गाड़ियां (Form 3)',
+        goToReturn: 'रिटर्न देखें →',
+        rulesTitle: 'दीव किराया नियम (8:00 PM कट-ऑफ)',
+        rule1: 'दिन का किराया रात 8:00 बजे तक मान्य है; देर से लौटाने पर पेनल्टी लागू होगी।',
+        rule2: 'हैंडओवर के समय फॉर्म 3, ग्राहक फोटो, आधार और ड्राइविंग लाइसेंस जरूरी है।',
+        rule3: '4-पहिया वाहन के लिए स्पेयर व्हील, जैक, टूलकिट और फर्स्ट-एड किट जांचें।',
+        navHome: 'होम',
+        navForm3: 'फॉर्म 3',
+        navReturn: 'रिटर्न',
+        navVault: 'गाड़ी & RTO'
+      }
+    };
+
+    let currentLang = localStorage.getItem(STORAGE_KEYS.LANG) || 'gu';
+    let currentRole = localStorage.getItem(STORAGE_KEYS.ROLE) || 'OWNER';
+    let currentVaultCategory = 'RENTAL';
+    let capturedDocs = { customer: '', aadhaar: '', dl: '' };
+    let capturedRtoPhoto = '';
+    let deferredInstallPrompt = null;
+
+    function getSheetWebAppUrl() {
+      return (localStorage.getItem(STORAGE_KEYS.SHEET_URL) || DEFAULT_SHEET_WEBAPP_URL || '').trim();
+    }
+
+    function updateSheetBadgeUI() {
+      const url = getSheetWebAppUrl();
+      const badge = document.getElementById('sheet-sync-badge');
+      if (!badge) return;
+      if (url && url.startsWith('https://script.google.com/')) {
+        badge.textContent = 'LIVE SYNC ON ✓';
+        badge.className = 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold';
+      } else {
+        badge.textContent = 'URL સેટ બાકી';
+        badge.className = 'px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold';
+      }
+    }
+
+    function openSheetUrlModal() {
+      if (currentRole !== 'OWNER') {
+        alert('Sheet URL બદલવા માટે માલિક મોડ (👑) ચાલુ હોવો જરૂરી છે.');
+        toggleRoleModal();
+        return;
+      }
+      document.getElementById('sheet-url-input').value = getSheetWebAppUrl();
+      document.getElementById('sheet-url-modal').classList.remove('hidden');
+    }
+
+    function closeSheetUrlModal() {
+      document.getElementById('sheet-url-modal').classList.add('hidden');
+    }
+
+    function saveSheetUrlFromModal() {
+      const val = document.getElementById('sheet-url-input').value.trim();
+      if (val && !val.startsWith('https://script.google.com/')) {
+        alert('કૃપા કરીને સાચો https://script.google.com/macros/s/.../exec URL પેસ્ટ કરો.');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.SHEET_URL, val);
+      updateSheetBadgeUI();
+      closeSheetUrlModal();
+      if (val) {
+        alert('Google Sheet Auto-Sync URL સેવ થઈ ગયો છે! હવે દરેક નવું બુકિંગ સીધું Google Sheet માં જશે.');
+      }
+    }
+
+    function sendBookingToGoogleSheet(bookingObj) {
+      const url = getSheetWebAppUrl();
+      if (!url) return;
+      const payload = {
+        id: bookingObj.id,
+        startTime: bookingObj.startTime,
+        vehicleModel: bookingObj.vehicleModel,
+        vehicleNumber: bookingObj.vehicleNumber,
+        customerName: bookingObj.customerName,
+        customerPhone: bookingObj.customerPhone,
+        idNumber: bookingObj.idNumber,
+        days: bookingObj.days,
+        totalRent: bookingObj.totalRent,
+        advance: bookingObj.advance,
+        role: currentRole
+      };
+      fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+
+    function loadVehicles() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.VEHICLES);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEYS.VEHICLES, JSON.stringify(DEFAULT_VEHICLES));
+          return [...DEFAULT_VEHICLES];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_VEHICLES];
+      } catch (e) {
+        return [...DEFAULT_VEHICLES];
+      }
+    }
+
+    function saveVehicles(list) {
+      localStorage.setItem(STORAGE_KEYS.VEHICLES, JSON.stringify(list));
+    }
+
+    function loadBookings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.BOOKINGS);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveBookings(list) {
+      localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(list));
+    }
+
+    function loadIncome() {
+      const val = Number(localStorage.getItem(STORAGE_KEYS.INCOME) || '0');
+      return Number.isFinite(val) ? val : 0;
+    }
+
+    function saveIncome(val) {
+      localStorage.setItem(STORAGE_KEYS.INCOME, String(Math.max(0, Number(val) || 0)));
+    }
+
+    function exportBackupJson() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        vehicles: loadVehicles(),
+        bookings: loadBookings(),
+        income: loadIncome()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'taj_bike_on_hire_backup.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    function importBackupJson(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const data = JSON.parse(String(ev.target.result || '{}'));
+          if (Array.isArray(data.vehicles)) saveVehicles(data.vehicles);
+          if (Array.isArray(data.bookings)) saveBookings(data.bookings);
+          if (typeof data.income === 'number') saveIncome(data.income);
+          renderAll();
+          alert('બેકઅપ ડેટા સફળતાપૂર્વક લોડ થઈ ગયો છે!');
+        } catch (err) {
+          alert('માન્ય JSON બેકઅપ ફાઇલ પસંદ કરો.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function handleInstallClick() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.finally(() => {
+          deferredInstallPrompt = null;
+        });
+        return;
+      }
+      if (window.location.protocol === 'file:' || window.location.protocol === 'content:') {
+        alert('લોકલ ફાઇલ (' + window.location.protocol + ') માં Chrome નો Install પોપ-અપ બ્લોક થાય છે. તમે My Files માંથી સીધી Chrome માં ખોલી શકો છો અથવા https:// લિંક પર મૂકીને સીધું Install કરી શકો છો.');
+      } else {
+        alert('Chrome ના ⋮ (૩ ટપકાં) મેનુમાંથી "Add to Home screen" અથવા "Install app" પસંદ કરો.');
+      }
+    }
+
+    function dismissInstallBanner() {
+      const banner = document.getElementById('top-install-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function setLanguage(lang) {
+      currentLang = I18N[lang] ? lang : 'gu';
+      localStorage.setItem(STORAGE_KEYS.LANG, currentLang);
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-lang') === currentLang;
+        btn.className = active
+          ? 'lang-btn px-2 py-1 rounded-md bg-amber-400 text-zinc-950'
+          : 'lang-btn px-2 py-1 rounded-md text-zinc-300';
+      });
+
+      const dict = I18N[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      renderAll();
+    }
+
+    function toggleRoleModal() {
+      document.getElementById('role-pin-modal').classList.remove('hidden');
+    }
+
+    function closeRoleModal() {
+      document.getElementById('role-pin-modal').classList.add('hidden');
+    }
+
+    function activateOwnerMode() {
+      const pin = document.getElementById('owner-pin-input').value.trim();
+      if (pin && pin !== '1234') {
+        alert('ખોટો PIN! Default PIN: 1234');
+        return;
+      }
+      currentRole = 'OWNER';
+      localStorage.setItem(STORAGE_KEYS.ROLE, 'OWNER');
+      updateRoleUI();
+      closeRoleModal();
+    }
+
+    function activateStaffMode() {
+      currentRole = 'STAFF';
+      localStorage.setItem(STORAGE_KEYS.ROLE, 'STAFF');
+      updateRoleUI();
+      closeRoleModal();
+    }
+
+    function updateRoleUI() {
+      const isOwner = currentRole === 'OWNER';
+      document.getElementById('roleIcon').textContent = isOwner ? '👑' : '🧑‍💼';
+      document.getElementById('roleLabel').textContent = isOwner ? 'માલિક' : 'સ્ટાફ';
+      document.getElementById('roleSubBadge').textContent = isOwner
+        ? '👑 માલિક મેઇન મોબાઇલ • સંપૂર્ણ કંટ્રોલ'
+        : '🧑‍💼 સ્ટાફ મોડ • હેન્ડઓવર & રિટર્ન';
+      const syncCard = document.getElementById('owner-sync-card');
+      if (syncCard) {
+        if (isOwner) syncCard.classList.remove('hidden');
+        else syncCard.classList.add('hidden');
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach((panel) => panel.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-nav') === tabName;
+        btn.className = isActive
+          ? 'nav-btn flex flex-col items-center py-1 text-amber-400'
+          : 'nav-btn flex flex-col items-center py-1 text-zinc-400';
+      });
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openVaultTab(category) {
+      currentVaultCategory = category || 'RENTAL';
+      switchTab('vault');
+      setVaultCategory(currentVaultCategory);
+    }
+
+    function setVaultCategory(cat) {
+      currentVaultCategory = cat;
+      const btnRental = document.getElementById('vault-btn-RENTAL');
+      const btnPersonal = document.getElementById('vault-btn-PERSONAL');
+      if (cat === 'RENTAL') {
+        btnRental.className = 'py-2 rounded-lg text-xs font-extrabold bg-amber-400 text-zinc-950';
+        btnPersonal.className = 'py-2 rounded-lg text-xs font-extrabold text-zinc-300';
+      } else {
+        btnPersonal.className = 'py-2 rounded-lg text-xs font-extrabold bg-amber-400 text-zinc-950';
+        btnRental.className = 'py-2 rounded-lg text-xs font-extrabold text-zinc-300';
+      }
+      renderVaultList();
+    }
+
+    function handleDocCapture(docType, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        capturedDocs[docType] = ev.target.result;
+        const wrap = document.getElementById('preview-wrap-' + docType);
+        const img = document.getElementById('img-' + docType);
+        const status = document.getElementById('status-' + docType);
+        if (img && wrap) {
+          img.src = ev.target.result;
+          wrap.classList.remove('hidden');
+        }
+        if (status) {
+          status.textContent = 'Captured ✓';
+          status.className = 'text-[10px] text-emerald-400 font-bold';
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleRtoDocCapture(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        capturedRtoPhoto = ev.target.result;
+        const wrap = document.getElementById('preview-wrap-rto-doc');
+        const img = document.getElementById('img-rto-doc');
+        const status = document.getElementById('status-rto-doc');
+        if (img && wrap) {
+          img.src = ev.target.result;
+          wrap.classList.remove('hidden');
+        }
+        if (status) {
+          status.textContent = 'Photo Ready ✓';
+          status.className = 'text-[10px] text-emerald-400 font-bold';
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function populateVehicleSelect() {
+      const vehicles = loadVehicles().filter((v) => v.category === 'RENTAL' && v.status !== 'On Rent');
+      const select = document.getElementById('f3-vehicle-select');
+      if (!select) return;
+
+      if (!vehicles.length) {
+        select.innerHTML = '<option value="">કોઈ ઉપલબ્ધ ભાડાની ગાડી નથી</option>';
+        return;
+      }
+
+      select.innerHTML = vehicles
+        .map((v) => `<option value="${v.id}" data-rate="${v.rate || 400}" data-wheel="${v.wheelCategory || '2W'}">${v.model} (${v.number}) — ₹${v.rate || 400}/day</option>`)
+        .join('');
+      onVehicleSelectChange();
+    }
+
+    function onVehicleSelectChange() {
+      const select = document.getElementById('f3-vehicle-select');
+      const opt = select && select.options[select.selectedIndex];
+      const rateInput = document.getElementById('f3-rate');
+      const checklist4W = document.getElementById('f3-4w-checklist');
+
+      if (opt) {
+        const rate = Number(opt.getAttribute('data-rate') || '400');
+        const wheel = opt.getAttribute('data-wheel') || '2W';
+        if (rateInput) rateInput.value = rate;
+        if (checklist4W) {
+          if (wheel === '4W') checklist4W.classList.remove('hidden');
+          else checklist4W.classList.add('hidden');
+        }
+      }
+      calculateForm3Total();
+    }
+
+    function calculateForm3Total() {
+      const days = Math.max(1, Number(document.getElementById('f3-days').value || '1'));
+      const rate = Math.max(0, Number(document.getElementById('f3-rate').value || '0'));
+      document.getElementById('f3-total-display').textContent = '₹' + (days * rate).toLocaleString('en-IN');
+    }
+
+    function submitForm3Booking(e) {
+      e.preventDefault();
+      const vehicleId = document.getElementById('f3-vehicle-select').value;
+      if (!vehicleId) {
+        alert('કૃપા કરીને ઉપલબ્ધ ગાડી પસંદ કરો.');
+        return;
+      }
+
+      const vehicles = loadVehicles();
+      const vIndex = vehicles.findIndex((v) => v.id === vehicleId);
+      if (vIndex === -1) return;
+
+      const customerName = document.getElementById('f3-customer-name').value.trim();
+      const customerPhone = document.getElementById('f3-customer-phone').value.trim();
+      const idNumber = document.getElementById('f3-id-number').value.trim();
+      const days = Math.max(1, Number(document.getElementById('f3-days').value || '1'));
+      const rate = Math.max(0, Number(document.getElementById('f3-rate').value || '0'));
+      const advance = Math.max(0, Number(document.getElementById('f3-advance').value || '0'));
+      const totalRent = days * rate;
+
+      const newBooking = {
+        id: 'BK-' + Date.now(),
+        vehicleId: vehicles[vIndex].id,
+        vehicleModel: vehicles[vIndex].model,
+        vehicleNumber: vehicles[vIndex].number,
+        wheelCategory: vehicles[vIndex].wheelCategory || '2W',
+        customerName,
+        customerPhone,
+        idNumber,
+        days,
+        rate,
+        advance,
+        totalRent,
+        startTime: new Date().toLocaleString('en-IN'),
+        status: 'ACTIVE',
+        docs: { ...capturedDocs }
+      };
+
+      const bookings = loadBookings();
+      bookings.unshift(newBooking);
+
+      vehicles[vIndex].status = 'On Rent';
+      saveBookings(bookings);
+      saveVehicles(vehicles);
+      saveIncome(loadIncome() + totalRent);
+
+      sendBookingToGoogleSheet(newBooking);
+
+      document.getElementById('form3-booking-form').reset();
+      capturedDocs = { customer: '', aadhaar: '', dl: '' };
+      ['customer', 'aadhaar', 'dl'].forEach((k) => {
+        document.getElementById('preview-wrap-' + k).classList.add('hidden');
+        document.getElementById('status-' + k).textContent = 'Ready';
+        document.getElementById('status-' + k).className = 'text-[10px] text-zinc-400';
+      });
+
+      alert('ફોર્મ ૩ સેવ થઈ ગયું! ગાડી ' + vehicles[vIndex].number + ' ભાડે અપાઈ છે.');
+      switchTab('home');
+    }
+
+    function returnVehicleBooking(bookingId) {
+      const bookings = loadBookings();
+      const bIndex = bookings.findIndex((b) => b.id === bookingId);
+      if (bIndex === -1) return;
+
+      const penaltyInput = document.getElementById('penalty-' + bookingId);
+      const penalty = Math.max(0, Number(penaltyInput ? penaltyInput.value : '0') || 0);
+
+      bookings[bIndex].status = 'RETURNED';
+      bookings[bIndex].penalty = penalty;
+      bookings[bIndex].returnTime = new Date().toLocaleString('en-IN');
+
+      const vehicles = loadVehicles();
+      const vIndex = vehicles.findIndex((v) => v.id === bookings[bIndex].vehicleId);
+      if (vIndex !== -1) {
+        vehicles[vIndex].status = 'Available';
+      }
+
+      saveBookings(bookings);
+      saveVehicles(vehicles);
+      if (penalty > 0) {
+        saveIncome(loadIncome() + penalty);
+      }
+      renderAll();
+    }
+
+    function openAddVehicleModal() {
+      if (currentRole !== 'OWNER') {
+        alert('નવું વાહન ઉમેરવા માટે માલિક મોડ (👑) સક્રિય હોવું જરૂરી છે.');
+        toggleRoleModal();
+        return;
+      }
+      capturedRtoPhoto = '';
+      const wrap = document.getElementById('preview-wrap-rto-doc');
+      const status = document.getElementById('status-rto-doc');
+      if (wrap) wrap.classList.add('hidden');
+      if (status) {
+        status.textContent = 'Optional';
+        status.className = 'text-[10px] text-zinc-400';
+      }
+      document.getElementById('nv-category').value = currentVaultCategory;
+      document.getElementById('add-vehicle-modal').classList.remove('hidden');
+    }
+
+    function closeAddVehicleModal() {
+      document.getElementById('add-vehicle-modal').classList.add('hidden');
+    }
+
+    function saveNewVehicle(e) {
+      e.preventDefault();
+      const cat = document.getElementById('nv-category').value;
+      const wheel = document.getElementById('nv-wheel').value;
+      const model = document.getElementById('nv-model').value.trim();
+      const number = document.getElementById('nv-number').value.trim().toUpperCase();
+      const rate = Number(document.getElementById('nv-rate').value || '400');
+      const pucExpiry = document.getElementById('nv-puc-exp').value || '2027-06-30';
+      const insCompany = document.getElementById('nv-ins-comp').value.trim() || 'New India Assurance';
+      const insExpiry = document.getElementById('nv-ins-exp').value || '2027-03-31';
+
+      const list = loadVehicles();
+      list.push({
+        id: 'veh-' + Date.now(),
+        category: cat,
+        wheelCategory: wheel,
+        model,
+        number,
+        ownerName: cat === 'RENTAL' ? 'TAJ Bike On Hire' : 'Sarif Sida',
+        type: wheel === '4W' ? 'Car' : 'Scooter',
+        fuel: 'Petrol',
+        rate: cat === 'RENTAL' ? rate : 0,
+        status: cat === 'RENTAL' ? 'Available' : 'Personal',
+        rcExpiry: '2030-12-31',
+        pucNo: 'DD-PUC-UPDATED',
+        pucExpiry,
+        insCompany,
+        insNo: 'INS-UPDATED',
+        insType: cat === 'RENTAL' ? 'Commercial' : 'Private',
+        insExpiry,
+        taxNo: cat === 'RENTAL' ? 'TAX/DIU/RENT-MC/12' : 'TAX/DIU/PVT',
+        taxType: cat === 'RENTAL' ? 'Rent-a-Motor-Cycle Call Tax & Permit' : 'Diu UT Road Tax',
+        rtoDocPhoto: capturedRtoPhoto || ''
+      });
+
+      saveVehicles(list);
+      capturedRtoPhoto = '';
+      closeAddVehicleModal();
+      document.getElementById('add-vehicle-form').reset();
+      setVaultCategory(cat);
+      renderAll();
+    }
+
+    function countRtoAlerts(vehicles) {
+      const today = new Date();
+      const warningLimit = new Date(today.getTime() + 45 * 24 * 60 * 60 * 1000);
+      let alerts = 0;
+      vehicles.forEach((v) => {
+        [v.rcExpiry, v.pucExpiry, v.insExpiry].forEach((d) => {
+          if (d) {
+            const dt = new Date(d);
+            if (!isNaN(dt.getTime()) && dt <= warningLimit) alerts++;
+          }
+        });
+      });
+      return alerts;
+    }
+
+    function renderAll() {
+      const vehicles = loadVehicles();
+      const bookings = loadBookings();
+      const activeBookings = bookings.filter((b) => b.status === 'ACTIVE');
+
+      const rentalList = vehicles.filter((v) => v.category === 'RENTAL');
+      const personalList = vehicles.filter((v) => v.category === 'PERSONAL');
+      const onRentCount = rentalList.filter((v) => v.status === 'On Rent').length;
+
+      document.getElementById('stat-rental-count').textContent = String(rentalList.length);
+      document.getElementById('stat-rental-sub').textContent = `${onRentCount} On Rent • Form 3`;
+      document.getElementById('stat-personal-count').textContent = String(personalList.length);
+      document.getElementById('stat-rto-alerts').textContent = String(countRtoAlerts(vehicles));
+      document.getElementById('stat-income').textContent = '₹' + loadIncome().toLocaleString('en-IN');
+
+      const homeActive = document.getElementById('home-active-rentals');
+      if (!activeBookings.length) {
+        homeActive.innerHTML = '<p class="text-xs text-zinc-500">હાલ કોઈ ગાડી ભાડે આપેલી નથી.</p>';
+      } else {
+        homeActive.innerHTML = activeBookings
+          .map(
+            (b) => `
+          <div class="p-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-amber-300 text-xs">${b.vehicleModel} (${b.vehicleNumber})</p>
+              <p class="text-[11px] text-zinc-300">${b.customerName} • 📞 ${b.customerPhone}</p>
+            </div>
+            <span class="px-2 py-1 rounded-lg bg-amber-500/15 text-amber-300 text-[11px] font-bold">₹${b.totalRent}</span>
+          </div>`
+          )
+          .join('');
+      }
+
+      const returnListEl = document.getElementById('return-rentals-list');
+      if (!activeBookings.length) {
+        returnListEl.innerHTML = '<p class="text-xs text-zinc-400">રિટર્ન કરવા માટે હાલ કોઈ સક્રિય ભાડા એન્ટ્રી નથી.</p>';
+      } else {
+        returnListEl.innerHTML = activeBookings
+          .map(
+            (b) => `
+          <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="font-extrabold text-amber-300">${b.vehicleModel} (${b.vehicleNumber})</p>
+                <p class="text-zinc-300">${b.customerName} • ${b.customerPhone}</p>
+                <p class="text-[11px] text-zinc-400">Out: ${b.startTime} • Rent: ₹${b.totalRent}</p>
+              </div>
+              <span class="px-2 py-1 rounded bg-emerald-500/15 text-emerald-300 font-bold">ON RENT</span>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <input type="number" id="penalty-${b.id}" value="0" min="0" placeholder="દંડ (₹)" class="w-28 rounded-lg bg-zinc-950 border border-zinc-700 px-2.5 py-1.5 text-white" />
+              <button type="button" onclick="returnVehicleBooking('${b.id}')" class="flex-1 gold-btn-gradient py-1.5 rounded-lg font-extrabold">
+                ✓ Complete Return
+              </button>
+            </div>
+          </div>`
+          )
+          .join('');
+      }
+
+      populateVehicleSelect();
+      renderVaultList();
+      updateSheetBadgeUI();
+    }
+
+    function renderVaultList() {
+      const vehicles = loadVehicles().filter((v) => v.category === currentVaultCategory);
+      const container = document.getElementById('vault-vehicles-list');
+      const printContainer = document.getElementById('print-vault-content');
+
+      if (!vehicles.length) {
+        container.innerHTML = '<p class="text-xs text-zinc-400">આ કેટેગરીમાં હજુ કોઈ વાહન નોંધાયેલું નથી.</p>';
+        return;
+      }
+
+      container.innerHTML = vehicles
+        .map(
+          (v) => `
+        <div class="p-3.5 rounded-xl bg-zinc-900/90 border border-zinc-800 space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="font-extrabold text-sm text-amber-300">${v.model}</span>
+              <span class="ml-2 px-2 py-0.5 rounded bg-zinc-800 text-zinc-200 font-mono text-[11px]">${v.number}</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${
+              v.status === 'On Rent'
+                ? 'bg-amber-500/20 text-amber-300'
+                : 'bg-emerald-500/15 text-emerald-300'
+            }">${v.status}</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-[11px] text-zinc-300">
+            <div><span class="text-zinc-500 block">RC Exp</span>${v.rcExpiry || '-'}</div>
+            <div><span class="text-zinc-500 block">PUC Exp</span>${v.pucExpiry || '-'}</div>
+            <div><span class="text-zinc-500 block">Insurance</span>${v.insExpiry || '-'} (${v.insCompany || '-'})</div>
+            <div><span class="text-zinc-500 block">Tax / Permit</span>${v.taxNo || '-'}</div>
+          </div>
+          ${v.rtoDocPhoto ? `<div class="pt-1"><img src="${v.rtoDocPhoto}" alt="RTO Doc" class="h-24 rounded-lg border border-zinc-700 object-cover" /></div>` : ''}
+        </div>`
+        )
+        .join('');
+
+      if (printContainer) {
+        printContainer.innerHTML = vehicles
+          .map((v) => `<p><strong>${v.model} (${v.number})</strong> — RC: ${v.rcExpiry}, PUC: ${v.pucExpiry}, Ins: ${v.insExpiry}, Tax: ${v.taxNo}</p>`)
+          .join('');
+      }
+    }
+
+    updateRoleUI();
+    setLanguage(currentLang);
+    renderAll();
+  </script>
+</body>
+</html>
